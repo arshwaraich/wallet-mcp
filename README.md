@@ -110,11 +110,13 @@ logo_text, transit_type               # transit_type only applies to boardingPas
 barcode_message, barcode_format       # format name or ordered list, e.g. ["EAN13", "Code128"]; omit message for no barcode
                                        # "QR" (default) | "PDF417" | "Aztec" | "Code128"; iOS 27+: "Code39" | "Codabar" | "EAN13" | "ITF"
                                        # Wallet shows the first listed format the device supports; no fallback is added
+                                       # Apple's names ("PKBarcodeFormatQR", ...) are accepted too
 barcode_alt_text                      # human-readable text under the barcode
 background_color, foreground_color, label_color   # hex "#1a1a19" or "rgb(26, 26, 25)"
 relevant_date, expiration_date        # ISO 8601
 locations                              # up to 10 of {latitude, longitude, altitude?, relevantText?}: show on the lock screen nearby
 max_distance                           # meters; can only shrink Wallet's default radius around each location
+grouping_identifier                    # Wallet stacks passes that share it; give unrelated cards different values, e.g. "rewe-bonus"
 voided                                 # stamps the pass VOID
 primary_fields, secondary_fields, auxiliary_fields, header_fields, back_fields
                                        # lists of {key?, label?, value}
