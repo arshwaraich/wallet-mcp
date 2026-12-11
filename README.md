@@ -116,7 +116,7 @@ background_color, foreground_color, label_color   # hex "#1a1a19" or "rgb(26, 26
 relevant_date, expiration_date        # ISO 8601
 locations                              # up to 10 of {latitude, longitude, altitude?, relevantText?}: show on the lock screen nearby
 max_distance                           # meters; can only shrink Wallet's default radius around each location
-grouping_identifier                    # Wallet stacks passes that share it; give unrelated cards different values, e.g. "rewe-bonus"
+grouping_identifier                    # groups boarding passes / event tickets that share it; Wallet ignores it on other styles
 voided                                 # stamps the pass VOID
 primary_fields, secondary_fields, auxiliary_fields, header_fields, back_fields
                                        # lists of {key?, label?, value}
