@@ -36,14 +36,6 @@ BARCODE_FORMATS = {
     "EAN13": "PKBarcodeFormatEAN13",
     "ITF": "PKBarcodeFormatI2of5",  # Apple's key is I2of5, not ITF (see apple/pass-builder)
 }
-# Apple's own names (PKBarcodeFormatQR, ...) are accepted too: callers that know pass.json send them.
-_BARCODE_ALIASES = {v.lower(): k for k, v in BARCODE_FORMATS.items()} | {k.lower(): k for k in BARCODE_FORMATS}
-_BARCODE_ALIASES["pkbarcodeformatitf"] = "ITF"
-
-
-def normalize_barcode_format(fmt):
-    """Map a format name in any accepted spelling to its BARCODE_FORMATS key; unknown names pass through."""
-    return _BARCODE_ALIASES.get(fmt.strip().lower(), fmt) if isinstance(fmt, str) else fmt
 
 _BARCODE_MESSAGE_RULES = {
     "Code39": (re.compile(r"^[0-9A-Z \-.$/+%]+$"), "digits, uppercase A-Z, space and - . $ / + %"),
@@ -237,7 +229,6 @@ def build_pass_json(
     max_distance: float | None = None,
     web_service_url: str | None = None,
     authentication_token: str | None = None,
-    grouping_identifier: str | None = None,
 ) -> dict:
     if style not in STYLE_KEYS:
         raise PassBuildError(f"unknown style {style!r}, must be one of {sorted(STYLE_KEYS)}")
@@ -321,11 +312,6 @@ def build_pass_json(
         pass_dict["posterGeneric"] = poster_body
     if logo_text:
         pass_dict["logoText"] = logo_text
-    if grouping_identifier is not None:
-        grouping_identifier = grouping_identifier.strip()
-        if not grouping_identifier or len(grouping_identifier) > 64:
-            raise PassBuildError("grouping_identifier must be 1-64 characters")
-        pass_dict["groupingIdentifier"] = grouping_identifier
     if background_color:
         pass_dict["backgroundColor"] = _hex_to_rgb_string(background_color)
     if foreground_color:
@@ -345,7 +331,6 @@ def build_pass_json(
             raise PassBuildError("barcode_format must name at least one format")
         barcodes = []
         for fmt in formats:
-            fmt = normalize_barcode_format(fmt)
             if fmt not in BARCODE_FORMATS:
                 raise PassBuildError(f"unknown barcode_format {fmt!r}, must be one of {sorted(BARCODE_FORMATS)}")
             rule = _BARCODE_MESSAGE_RULES.get(fmt)

@@ -290,7 +290,6 @@ async def create_wallet_pass(
     artwork_png_b64: str | None = None,
     locations: list[dict] | None = None,
     max_distance: float | None = None,
-    grouping_identifier: str | None = None,
     updatable: bool = False,
     updatable_hours: int = 1,
     contact_email: str | None = None,
@@ -362,9 +361,6 @@ async def create_wallet_pass(
             radius of a location, which is small for store cards and coupons.
         max_distance: meters; shrinks the default radius around every location (Wallet uses the
             smaller of the two, so it cannot enlarge it). Requires locations.
-        grouping_identifier: boardingPass and eventTicket only in effect: Wallet groups tickets
-            that share it, e.g. one trip's boarding passes. Wallet ignores it for storeCard,
-            coupon and generic, which always stack together.
         voided: mark the pass voided/used (shows a "VOID" stamp).
         primary_fields / secondary_fields / auxiliary_fields / header_fields / back_fields:
             lists of {"key": optional str, "label": optional str, "value": str, "changeMessage":
@@ -529,7 +525,6 @@ async def update_wallet_pass(
     artwork_png_b64: str | None = None,
     locations: list[dict] | None = None,
     max_distance: float | None = None,
-    grouping_identifier: str | None = None,
     contact_email: str | None = None,
     x402_ready: bool | Literal["unknown"] | None = None,
     x402_payment: dict | str | None = None,
